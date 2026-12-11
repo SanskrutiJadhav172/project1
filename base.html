@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}College Library{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>College Library</h1>
+        <p>Book issue and return management</p>
+    </header>
+
+    <nav>
+        <a href="/books">Books</a>
+        <a href="/students">Students</a>
+        <a href="/issue">Issue Book</a>
+<a href="/returns">Return Book</a>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

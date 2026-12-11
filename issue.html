@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends "base.html" %}
+
+{% block title %}Issue a Book | College Library{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Issue a book to a student</h2>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    {% if books and students %}
+    <form method="POST">
+        <div>
+            <label for="student_id">Student</label>
+            <select id="student_id" name="student_id" required>
+                <option value="">Choose a student</option>
+                {% for student in students %}
+                    <option value="{{ student['student_id'] }}">
+                        {{ student['name'] }} ({{ student['student_id'] }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="book_id">Book</label>
+            <select id="book_id" name="book_id" required>
+                <option value="">Choose an available book</option>
+                {% for book in books %}
+                    <option value="{{ book['book_id'] }}">
+                        {{ book['title'] }} — {{ book['available_copies'] }} available
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div>
+            <label for="due_date">Due date</label>
+            <input id="due_date" type="date" name="due_date" required>
+        </div>
+
+        <div>
+            <button type="submit">Issue book</button>
+        </div>
+    </form>
+    {% else %}
+        <p>Add at least one student and one available book before issuing.</p>
+    {% endif %}
+</section>
+{% endblock %}
+</body>
+</html>

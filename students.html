@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Students</title>
+</head>
+<body>
+<nav>
+    <a href="/books">Books</a> |
+    <a href="/students">Students</a>
+</nav>
+    {% extends "base.html" %}
+
+{% block title %}Students | College Library{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Register a student</h2>
+    <form method="POST" action="/students">
+        <div>
+            <label for="student_id">Student ID</label>
+            <input id="student_id" name="student_id" required>
+        </div>
+
+        <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" required>
+        </div>
+
+        <div>
+            <label for="course">Course</label>
+            <input id="course" name="course">
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email">
+        </div>
+
+        <div>
+            <button type="submit">Register student</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Registered students</h2>
+    {% if students %}
+    <table>
+        <thead>
+            <tr><th>Student ID</th><th>Name</th><th>Course</th><th>Email</th></tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student["student_id"] }}</td>
+                <td>{{ student["name"] }}</td>
+                <td>{{ student["course"] or "—" }}</td>
+                <td>{{ student["email"] or "—" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No students registered yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
+</body>
+</html>

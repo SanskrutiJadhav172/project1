@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Books</title>
+</head>
+<body>
+<nav>
+    <a href="/books">Books</a> |
+    <a href="/students">Students</a>
+</nav>
+    {% extends "base.html" %}
+
+{% block title %}Books | College Library{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Add a book</h2>
+    <form method="POST" action="/books">
+        <div>
+            <label for="title">Title</label>
+            <input id="title" name="title" required>
+        </div>
+
+        <div>
+            <label for="author">Author</label>
+            <input id="author" name="author" required>
+        </div>
+
+        <div>
+            <label for="category">Category</label>
+            <input id="category" name="category">
+        </div>
+
+        <div>
+            <label for="total_copies">Number of copies</label>
+            <input id="total_copies" type="number" name="total_copies"
+                   min="1" value="1" required>
+        </div>
+
+        <div>
+            <button type="submit">Add book</button>
+        </div>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Book collection</h2>
+    <form method="GET" action="/books">
+    <div>
+        <label for="search">Search books</label>
+        <input
+            id="search"
+            type="search"
+            name="search"
+            value="{{ search }}"
+            placeholder="Title, author, or category"
+        >
+    </div>
+    <div>
+        <button type="submit">Search</button>
+        <a href="/books">Clear</a>
+    </div>
+</form>
+    {% if books %}
+    <table>
+        <thead>
+            <tr><th>Title</th><th>Author</th><th>Category</th><th>Available</th></tr>
+        </thead>
+        <tbody>
+            {% for book in books %}
+            <tr>
+                <td>{{ book["title"] }}</td>
+                <td>{{ book["author"] }}</td>
+                <td>{{ book["category"] or "—" }}</td>
+                <td>{{ book["available_copies"] }} / {{ book["total_copies"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No books added yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends "base.html" %}
+
+{% block title %}Return Books | College Library{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h2>Books currently issued</h2>
+
+    {% if records %}
+    <table>
+        <thead>
+            <tr>
+                <th>Book</th>
+                <th>Student</th>
+                <th>Issue date</th>
+                <th>Due date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr>
+                <td>{{ record["title"] }}</td>
+                <td>{{ record["name"] }} ({{ record["student_id"] }})</td>
+                <td>{{ record["issue_date"] }}</td>
+                <td>{{ record["due_date"] }}</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('return_book', record_id=record['record_id']) }}">
+                        <button type="submit">Mark returned</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No books are currently issued.</p>
+    {% endif %}
+</section>
+{% endblock %}
+</body>
+</html>
